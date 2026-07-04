@@ -1,0 +1,192 @@
+:root {
+    --oro: #ffcc00;
+    --rojo: #cc0000;
+    --madera: #3e2723;
+    --madera-oscura: #1a0f0d;
+}
+
+body.textura-madera {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--madera-oscura);
+    background-image: linear-gradient(rgba(26,15,13,0.88), rgba(26,15,13,0.88)), url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    color: white;
+}
+
+/* --- LLANERO RAMDON SORPRESA --- */
+.llanero-random {
+    position: fixed;
+    font-size: 3.5rem;
+    z-index: 10000;
+    transition: all 0.5s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+}
+.esq-tl { top: -10px; left: -10px; transform: rotate(45deg); }
+.esq-tr { top: -10px; right: -10px; transform: rotate(-45deg); }
+.esq-bl { bottom: -10px; left: -10px; transform: rotate(135deg); }
+.esq-br { bottom: -10px; right: -10px; transform: rotate(-135deg); }
+
+/* --- HEADER ALINEADO --- */
+.header-llanero-nuevo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 3px dashed var(--oro);
+}
+.columna-redes-izq, .columna-acciones-der {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.centro-header {
+    text-align: center;
+    flex: 1;
+}
+
+/* Botones Redes sociales Izquierda */
+.btn-red-social {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    border: 1px solid var(--oro);
+}
+.btn-red-social.fb { background: #3b5998; }
+.btn-red-social.ig { background: #e1306c; }
+.btn-red-social.tk { background: #000000; }
+
+/* Botones Acciones Derecha */
+.btn-accion-premium {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: none;
+    color: black;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    font-weight: bold;
+}
+.btn-accion-premium.qr { background: #ffffff; }
+.btn-accion-premium.link { background: var(--oro); }
+.btn-accion-premium.wa { background: #25D366; color: white; }
+
+/* --- REAJUSTE DE LOS SOMBREROS --- */
+.sombrero-imagen-cliente {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
+    margin-bottom: 5px;
+}
+.sombrero-imagen-admin {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+}
+
+.titulo-quemado { font-family: 'Oswald'; font-size: 2.2rem; color: var(--oro); margin: 2px 0; }
+.eslogan-txt { font-style: italic; margin: 0; color: #ccc; font-size: 0.95rem; }
+
+/* --- CONTENEDOR Y TARJETAS --- */
+.contenedor { max-width: 1200px; margin: 0 auto; padding: 15px 12px 90px 12px; }
+.search-container input { width: 100%; padding: 14px 20px; font-size: 1rem; border-radius: 25px; border: 2px solid var(--oro); }
+.categorias-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 15px; }
+.categorias-bar .nav-btn { flex: none; padding: 8px 15px; border: 1px solid var(--oro); border-radius: 5px; background: rgba(0,0,0,0.5); color: white; }
+.categorias-bar .nav-btn.active { background: var(--oro); color: black; font-weight: bold; }
+
+.grid-layout { display: grid; grid-template-columns: 1fr; gap: 15px; }
+@media (min-width: 768px) { .grid-layout { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grid-layout { grid-template-columns: repeat(3, 1fr); } }
+
+.producto-card-diseno { background: rgba(36, 20, 13, 0.95); border: 1px solid rgba(255,204,0,0.2); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; }
+.prod-img-box { width: 100%; height: 160px; overflow: hidden; background: #000; }
+.prod-img-box img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform 0.3s; }
+.prod-img-box img:hover { transform: scale(1.05); }
+.prod-info-wrapper { padding: 12px; flex: 1; }
+.prod-info-wrapper h3 { font-family: 'Oswald'; color: var(--oro); margin: 0 0 5px 0; }
+.prod-precio { font-family: 'Oswald'; font-size: 1.2rem; display: block; margin-top: 8px; }
+.btn-llanero-mini { background: var(--oro); color: black; border: none; padding: 12px; font-family: 'Oswald'; width: 100%; cursor: pointer; font-weight: bold; }
+
+/* --- MODAL DETALLE DE PLATO EXTENDIDO --- */
+.modal-content-dividido {
+    background: var(--madera);
+    width: 95%;
+    max-width: 850px;
+    margin: 8% auto;
+    border-radius: 12px;
+    border: 2px solid var(--oro);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+@media (min-width: 768px) {
+    .modal-content-dividido { flex-direction: row; }
+    .lado-izquierdo-foto { flex: 1.2; max-height: 480px; }
+    .lado-derecho-info { flex: 1; }
+}
+.lado-izquierdo-foto img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 250px; }
+.lado-derecho-info { padding: 25px; display: flex; flex-direction: column; justify-content: center; background: rgba(0,0,0,0.3); }
+.tag-cat { display: inline-block; background: var(--oro); color: black; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; align-self: flex-start; margin-bottom: 15px; }
+.precios-det-box { font-family: 'Oswald'; font-size: 1.8rem; margin: 15px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; }
+
+/* --- INVENTARIO DE COMIDAS REGISTRADAS --- */
+.inventario-grid-columnas { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.item-admin-comida {
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+.mini-foto-admin { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--oro); }
+.info-admin-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.info-admin-txt b { color: var(--oro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.info-admin-txt span { font-size: 0.85rem; color: white; }
+.info-admin-txt small { font-size: 0.75rem; color: #aaa; }
+.acciones-admin-row { display: flex; align-items: center; gap: 6px; }
+.btn-edit-mini { background: #ffa500; color: black; border: none; padding: 8px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+/* COMPONENTES BASE DE MODALES */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; padding: 10px; box-sizing: border-box; }
+.modal-content { background: var(--madera); width: 100%; max-width: 450px; margin: 12% auto; padding: 20px; position: relative; border-radius: 8px; border: 2px solid var(--oro); color: white; }
+.btn-x { position: absolute; right: 15px; top: 12px; font-size: 28px; cursor: pointer; color: white; z-index: 10; }
+
+/* INPUT DE ARCHIVO PREMIUM */
+.form-madera input[type="file"] {
+    background: white; 
+    color: black !important; 
+    padding: 8px; 
+    width: 100%; 
+    border-radius: 4px; 
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.form-madera input, .form-madera textarea, .form-madera select { width: 100%; padding: 11px; margin-bottom: 10px; box-sizing: border-box; background: white; color: black !important; border-radius: 4px; border: none; font-weight: bold; }
+.btn-llanero { background: var(--oro); color: black; padding: 12px; width: 100%; border: none; font-family: 'Oswald'; font-size: 1.1rem; cursor: pointer; font-weight: bold; border-radius: 4px; }
+.btn-rojo-mini { background: var(--rojo); color: white; border: none; padding: 8px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+.item-admin { background: rgba(0,0,0,0.4); padding: 10px; border-radius: 5px; display: flex; align-items: center; margin-bottom: 6px; }
+
+.nav-principal { display: flex; background: #000; border-bottom: 2px solid var(--oro); position: sticky; top: 0; z-index: 999; }
+.nav-btn { flex: 1; background: transparent; border: none; color: white; padding: 15px 5px; font-family: 'Oswald'; font-size: 1rem; cursor: pointer; }
+.nav-btn.active { background: var(--madera); color: var(--oro); }
+
+#cart-float { position: fixed; bottom: 20px; right: 20px; background: var(--oro); color: black; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5); cursor: pointer; font-weight: bold; z-index: 999; }
+#cart-count { margin-left: 3px; font-size: 0.95rem; }

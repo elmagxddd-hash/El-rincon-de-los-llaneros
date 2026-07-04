@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="tab-title">Cargando Menú...</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    
+    <!-- SDK de Firebase v8 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+      var firebaseConfig = {
+        apiKey: "AIzaSyCh_YzqEDjuAz5Jx9i4pgezCx6saLy9XCU",
+        authDomain: "mihatodb.firebaseapp.com",
+        databaseURL: "https://mihatodb-default-rtdb.firebaseio.com",
+        projectId: "mihatodb",
+        storageBucket: "mihatodb.firebasestorage.app",
+        messagingSenderId: "835130222154",
+        appId: "1:835130222154:web:2708bb77ac4bdf073ee8b3"
+      };
+      firebase.initializeApp(firebaseConfig);
+      var db = firebase.database();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="textura-madera">
+
+    <!-- Animación del Llanero Sorpresa -->
+    <div id="llanero-sorpresa" class="llanero-random">🤠</div>
+
+    <nav class="nav-principal">
+        <button class="nav-btn active" id="btn-vista-cliente" onclick="switchMainTab('cliente')">
+            <i class="fas fa-utensils"></i> VER MENÚ
+        </button>
+        <button class="nav-btn" id="btn-vista-admin" onclick="accesoAdmin()">
+            <i class="fas fa-user-shield"></i> ADMINISTRACIÓN
+        </button>
+    </nav>
+
+    <section id="seccion-cliente">
+        <header class="header-llanero-nuevo">
+            <!-- Bloque Redes Izquierda (Vertical) -->
+            <div class="columna-redes-izq">
+                <a id="link-fb" href="#" target="_blank" class="btn-red-social fb"><i class="fab fa-facebook-f"></i></a>
+                <a id="link-ig" href="#" target="_blank" class="btn-red-social ig"><i class="fab fa-instagram"></i></a>
+                <a id="link-tk" href="#" target="_blank" class="btn-red-social tk"><i class="fab fa-tiktok"></i></a>
+            </div>
+
+            <!-- Centro Contenedor Principal -->
+            <div class="centro-header">
+                <div class="logo-contenedor">
+                    <img src="imagen_2026-07-04_010507365-removebg-preview.png" alt="Sombrero Llanero" class="sombrero-imagen-cliente">
+                </div>            
+                <h1 class="titulo-quemado" id="main-name">CARGANDO...</h1>
+                <p id="main-slogan" class="eslogan-txt"></p>
+                <p id="main-desc" class="desc-negocio-txt"></p>
+                
+                <div class="info-loc-box">
+                    <i class="fas fa-map-marker-alt"></i> <span id="loc-txt">Ubicación</span>
+                </div>
+                <div class="tasa-box">Tasa Oficial: <b id="tasa-cliente">--</b> Bs.</div>
+            </div>
+
+            <!-- Bloque Acciones Derecha (Vertical) -->
+            <div class="columna-acciones-der">
+                <button onclick="generarQR()" class="btn-accion-premium qr" title="Código QR"><i class="fas fa-qrcode"></i></button>
+                <button onclick="copiarLink()" class="btn-accion-premium link" title="Copiar Enlace"><i class="fas fa-link"></i></button>
+                <button onclick="abrirChatDirectoWA()" class="btn-accion-premium wa" title="WhatsApp Directo"><i class="fab fa-whatsapp"></i></button>
+            </div>
+        </header>
+
+        <div class="contenedor">
+            <div class="search-container">
+                <input type="text" id="busqueda" placeholder="🔍 ¿Qué va a pedir, pariente?" onkeyup="filtrarProductos()">
+            </div>
+            <div class="categorias-bar" id="cat-bar-cliente"></div>
+            <div id="grid-productos" class="grid-layout"></div>
+        </div>
+    </section>
+
+    <section id="seccion-admin" style="display:none;">
+        <div class="admin-container">
+            <div class="admin-header-box">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="imagen_2026-07-04_010507365-removebg-preview.png" alt="Sombrero Admin" class="sombrero-imagen-admin">
+                    <h2>PANEL DE CONTROL</h2>
+                </div>
+                <button class="btn-rojo-mini" onclick="cerrarSesionAdmin()">SALIR</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="sub-tab active" onclick="switchAdminTab(event, 'adm-productos')">PRODUCTOS</button>
+                <button class="sub-tab" onclick="switchAdminTab(event, 'adm-categorias')">CATEGORÍAS</button>
+                <button class="sub-tab" onclick="switchAdminTab(event, 'adm-ajustes')">NEGOCIO</button>
+                <button class="sub-tab" onclick="switchAdminTab(event, 'adm-historial'); cargarHistorialVisual();">HISTORIAL</button>
+            </div>
+
+            <div id="adm-productos" class="admin-content active">
+                <div class="form-madera">
+                    <h3 id="form-prod-titulo">AÑADIR NUEVA COMIDA</h3>
+                    <input type="hidden" id="edit-id">
+                    <input type="text" id="p-nombre" placeholder="Nombre del plato">
+                    <textarea id="p-desc" placeholder="Descripción e ingredientes"></textarea>
+                    
+                    <select id="p-categoria-select">
+                        <option value="" disabled selected>Seleccione Categoría</option>
+                    </select>
+                    
+                    <input type="number" id="p-precio" placeholder="Precio en Bs.">
+                    
+                    <label style="color:var(--oro); font-family:'Oswald'; display:block; margin-bottom:4px; font-size:0.9rem;">FOTO DEL PLATO:</label>
+                    <input type="file" id="p-foto-file" accept="image/*">
+
+                    <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin: 10px 0; border: 1px solid var(--oro); display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="p-disponible" checked style="width: 20px; height: 20px; cursor: pointer;">
+                        <label for="p-disponible" style="color: var(--oro); font-family: 'Oswald'; cursor: pointer;">¿ESTÁ DISPONIBLE HOY?</label>
+                    </div>
+
+                    <button class="btn-llanero" id="btn-guardar-prod" onclick="guardarProducto()">GUARDAR EN EL MENÚ</button>
+                    <button class="btn-rojo-mini" id="btn-cancelar-edit" onclick="limpiarForm()" style="margin-top:10px; width:100%; display:none;">CANCELAR EDICIÓN</button>
+                </div>
+                
+                <h3 class="titulo-oro" style="margin-top:20px; font-family:'Oswald';">📋 COMIDAS REGISTRADAS</h3>
+                <div id="inventario-grid" class="inventario-grid-columnas"></div>
+            </div>
+
+            <div id="adm-categorias" class="admin-content" style="display:none;">
+                <div class="form-madera">
+                    <h3>GESTIÓN DE CATEGORÍAS</h3>
+                    <input type="text" id="nueva-cat-input" placeholder="Nombre de la categoría">
+                    <button class="btn-llanero" onclick="crearCategoria()">CREAR CATEGORÍA</button>
+                </div>
+                <div id="lista-categorias-admin" class="lista-admin-items"></div>
+            </div>
+
+            <div id="adm-ajustes" class="admin-content" style="display:none;">
+                <div class="form-madera">
+                    <h3>IDENTIDAD DEL NEGOCIO</h3>
+                    <input type="text" id="conf-nombre" placeholder="Nombre del Negocio">
+                    <input type="text" id="conf-eslogan" placeholder="Eslogan">
+                    <textarea id="conf-desc" placeholder="Descripción del negocio"></textarea>
+                    <div class="grid-form">
+                        <input type="text" id="conf-pais" placeholder="País">
+                        <input type="text" id="conf-estado" placeholder="Estado">
+                        <input type="text" id="conf-ciudad" placeholder="Pueblo / Ciudad">
+                    </div>
+                    <h3>CONTACTO Y REDES</h3>
+                    <input type="text" id="conf-wa" placeholder="WhatsApp (Ej: 584120000000)">
+                    <input type="text" id="conf-ig" placeholder="Enlace Instagram">
+                    <input type="text" id="conf-fb" placeholder="Enlace Facebook">
+                    <input type="text" id="conf-tk" placeholder="Enlace TikTok">
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <input type="number" id="conf-tasa" placeholder="Tasa del día (Bs.)" step="0.01" style="margin-bottom: 0;">
+                        <button onclick="sincronizarTasaAutomatica()" class="btn-llanero" style="width: auto; padding: 0 15px; white-space: nowrap;">
+                            <i class="fas fa-sync-alt"></i> BCV
+                        </button>
+                    </div>
+                    
+                    <button class="btn-llanero" onclick="guardarAjustes()">ACTUALIZAR TODO EL HATO</button>
+                </div>
+            </div>
+
+            <div id="adm-historial" class="admin-content" style="display:none;">
+                <div class="form-madera">
+                    <h3>📜 HISTORIAL DE PEDIDOS ENVIADOS</h3>
+                    <div id="caja-ganancias-totales" class="total-pergamino" style="text-align:center; margin-bottom:15px; font-size:1.4rem;">
+                        Ventas Acumuladas: Bs. 0.00 / $ 0.00
+                    </div>
+                    <button class="btn-rojo-mini" onclick="borrarHistorial()" style="margin-bottom: 15px; width: 100%;">
+                        <i class="fas fa-trash-alt"></i> VACIAR HISTORIAL LOCAL
+                    </button>
+                    <div id="lista-historial" class="lista-admin-items" style="max-height: 500px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Detalle Plato (Izquierda Foto / Derecha Info) -->
+    <div id="modal-detalle-plato" class="modal">
+        <div class="modal-content-dividido">
+            <span class="btn-x" onclick="cerrarModal('modal-detalle-plato')">&times;</span>
+            <div class="lado-izquierdo-foto">
+                <img id="modal-det-img" src="" alt="Comida">
+            </div>
+            <div class="lado-derecho-info">
+                <h2 id="modal-det-nombre" class="titulo-oro"></h2>
+                <span id="modal-det-categoria" class="tag-cat"></span>
+                <p id="modal-det-desc" class="descripcion-det"></p>
+                <div id="modal-det-precios" class="precios-det-box"></div>
+                <button id="modal-det-btn-add" class="btn-llanero" style="margin-top:20px;">
+                    <i class="fas fa-cart-plus"></i> AGREGAR AL PEDIDO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carrito -->
+    <div id="modal-carrito" class="modal">
+        <div class="modal-content madera-box">
+            <span class="btn-x" onclick="cerrarModal('modal-carrito')">&times;</span>
+            <h2 class="titulo-oro">🛒 MI PEDIDO</h2>
+            <div id="carrito-lista" style="max-height: 250px; overflow-y: auto; margin-bottom: 15px;"></div>
+            <div id="carrito-total" class="total-pergamino"></div>
+            
+            <div style="margin: 15px 0; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 8px; border: 1px solid var(--oro);">
+                <label style="color: white; font-family: 'Oswald'; display: block; margin-bottom: 5px; font-size: 0.9rem;">
+                    <i class="fas fa-wallet"></i> SELECCIONE MÉTODO DE PAGO:
+                </label>
+                <select id="metodo-pago-select">
+                    <option value="" disabled selected>-- ¿Cómo va a pagar? --</option>
+                    <option value="Pago Móvil">Pago Móvil</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Efectivo / Punto (En Local)">Efectivo / Punto (En Local)</option>
+                    <option value="Zelle">Zelle</option>
+                </select>
+            </div>
+
+            <button class="btn-llanero" onclick="enviarPedido()"><i class="fab fa-whatsapp"></i> ENVIAR A WHATSAPP</button>
+            <button class="btn-rojo-mini" onclick="vaciarCarrito()" style="width:100%; margin-top:10px;">VACIAR TODO</button>
+        </div>
+    </div>
+
+    <!-- Modal QR -->
+    <div id="modal-qr" class="modal">
+        <div class="modal-content qr-box" style="text-align:center">
+            <span class="btn-x" onclick="cerrarModal('modal-qr')">&times;</span>
+            <h3 style="color:var(--oro); font-family:'Oswald'">ESCÁNAME, PARIENTE</h3>
+            <canvas id="qr-canvas" style="background:white; padding:10px; border-radius:5px;"></canvas>
+        </div>
+    </div>
+
+    <!-- Botón Flotante Carrito -->
+    <div id="cart-float" onclick="abrirCarrito()">🛒 <span id="cart-count">0</span></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
